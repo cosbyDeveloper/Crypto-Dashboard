@@ -39,7 +39,7 @@ a:hover {
 }
 
 /* ===== HOME PAGE ===== */
-.home-container {
+.container {
 	max-width: 1200px;
 	margin: 0 auto;
 	padding: 0 1rem;
@@ -135,6 +135,12 @@ a:hover {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
 	gap: 1.5rem;
+}
+
+@media (min-width: 1200px) {
+	.grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
 }
 
 @media (max-width: 768px) {
