@@ -10,7 +10,7 @@ body {
 	background-color: #0e1117;
 	color: #f0f0f0;
 	line-height: 1.6;
-	padding: 2rem;
+	padding: 1rem;
 }
 
 h1,
@@ -30,12 +30,6 @@ a:hover {
 	color: #4090db;
 }
 
-.container {
-	max-width: 1200px;
-	margin: 0 auto;
-	padding: 0 1rem;
-}
-
 .positive {
 	color: #4caf50;
 }
@@ -44,31 +38,49 @@ a:hover {
 	color: #f44336;
 }
 
+/* ===== HOME PAGE ===== */
+.home-container {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 1rem;
+}
+
 /* Top Controls */
 .top-controls {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-bottom: 2rem;
+	display: grid;
+	grid-template-columns: 1fr auto auto;
 	gap: 1rem;
-	flex-wrap: wrap;
+	margin-bottom: 2rem;
+	align-items: center;
 }
 
-.top-controls .filter {
-	flex: 1;
-}
+@media (max-width: 768px) {
+	.top-controls {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
 
-.top-controls .controls {
-	flex-shrink: 0;
+	.top-controls > * {
+		width: 100%;
+	}
 }
 
 /* Limit Select */
 .controls {
-	margin-bottom: 2rem;
 	display: flex;
 	align-items: center;
-	justify-content: end;
 	gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+	.controls {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.controls label {
+		margin-bottom: 0.5rem;
+	}
 }
 
 .controls label {
@@ -92,7 +104,7 @@ a:hover {
 
 /* Filter Input */
 .filter {
-	margin-bottom: 2rem;
+	margin-bottom: 0;
 }
 
 .filter input {
@@ -121,10 +133,23 @@ a:hover {
 /* Home Grid */
 .grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
 	gap: 1.5rem;
 }
 
+@media (max-width: 768px) {
+	.grid {
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	}
+}
+
+@media (max-width: 480px) {
+	.grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Coin Card */
 .coin-card {
 	background-color: #161b22;
 	padding: 1.5rem;
@@ -132,11 +157,16 @@ a:hover {
 	box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
 	transition: transform 0.2s ease, box-shadow 0.2s ease;
 	border: 1px solid #30363d;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	cursor: pointer;
 }
 
 .coin-card:hover {
 	transform: translateY(-5px);
 	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+	border-color: #58a6ff;
 }
 
 .coin-header {
@@ -156,10 +186,63 @@ a:hover {
 	color: #8b949e;
 }
 
-@media (min-width: 1200px) {
-	.grid {
-		grid-template-columns: repeat(4, 1fr);
-	}
+/* Coin Card Price Section */
+.price-section {
+	margin: 1rem 0;
+}
+
+.price {
+	font-size: 1.5rem;
+	font-weight: bold;
+	color: #fff;
+	margin-bottom: 0.5rem;
+}
+
+.price-change {
+	font-size: 1rem;
+	font-weight: bold;
+	padding: 0.25rem 0.75rem;
+	border-radius: 6px;
+	display: inline-block;
+}
+
+.price-change.positive {
+	background-color: rgba(76, 175, 80, 0.1);
+	color: #4caf50;
+}
+
+.price-change.negative {
+	background-color: rgba(244, 67, 54, 0.1);
+	color: #f44336;
+}
+
+/* Coin Card Stats */
+.card-stats {
+	margin-top: auto;
+	padding-top: 1rem;
+	border-top: 1px solid #30363d;
+}
+
+.stat-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0.5rem 0;
+}
+
+.stat-row:not(:last-child) {
+	border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+}
+
+.stat-label {
+	font-size: 0.85rem;
+	color: #8b949e;
+}
+
+.stat-value {
+	font-size: 0.9rem;
+	font-weight: 500;
+	color: #c9d1d9;
 }
 
 /* About Page */
@@ -264,6 +347,11 @@ a:hover {
 @media (max-width: 768px) {
 	.coin-price-section {
 		text-align: left;
+	}
+
+	.coin-basic-info {
+		flex-direction: column;
+		align-items: flex-start;
 	}
 }
 
@@ -629,4 +717,32 @@ a:hover {
 		transform: translateY(0);
 		opacity: 1;
 	}
+}
+
+/* Spinner */
+.spinner {
+	display: inline-block;
+	width: 50px;
+	height: 50px;
+	border: 3px solid rgba(255, 255, 255, 0.3);
+	border-radius: 50%;
+	border-top-color: #58a6ff;
+	animation: spin 1s ease-in-out infinite;
+	margin: 2rem auto;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Loading text with spinner */
+.loading-with-spinner {
+	text-align: center;
+	padding: 3rem;
+}
+
+.loading-with-spinner .spinner {
+	margin-bottom: 1rem;
 }
